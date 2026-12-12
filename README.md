@@ -9,6 +9,15 @@ Standard installation: `python -m pip install -r requirements.txt`. On Manjaro, 
 
 Select Simulation for offline testing. The dashboard contains compass, aviation attitude, stick and signed throttle, and an editable robot map on the right. The template's purple theme and uppercase UI directory are retained.
 
+## Basic Mega 2560 firmware
+
+The [motor-only Arduino sketch and setup guide](firmware/WildThumper/README.md)
+support an ATmega2560, dual Pololu VNH5019 motor shield and XBee S1 transparent
+serial link at 19200 baud. The sketch uses the official Pololu library, reports
+motor status without sensor readings, and retains arming, STOP, fault latching
+and a 250 ms drive watchdog. Confirm the shield wiring profile before upload.
+The guide also records the available MinIMU-9 v2 as a future expansion.
+
 ## Map editing
 - Edit disarms the robot and prevents arming while the editor is open.
 - Drag a pill to reposition it. Drag a cone separately (Shift+drag prioritizes cones); dragging a cone unlinks it.
