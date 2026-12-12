@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+  <class>RobotWorkspace</class>
+  <widget class="QWidget" name="RobotWorkspace">
+      <layout class="QVBoxLayout" name="root">
+        <item>
+          <layout class="QHBoxLayout" name="connection">
+            <item>
+              <widget class="QComboBox" name="port">
+                <property name="editable">
+                  <bool>true</bool>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QComboBox" name="baud">
+                <item>
+                  <property name="text">
+                    <string>19200</string>
+                  </property>
+                </item>
+                <item>
+                  <property name="text">
+                    <string>115200</string>
+                  </property>
+                </item>
+              </widget>
+            </item>
+            <item>
+              <widget class="QPushButton" name="refreshButton">
+                <property name="text">
+                  <string>Refresh</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QPushButton" name="connectButton">
+                <property name="text">
+                  <string>Connect</string>
+                </property>
+              <property name="role" stdset="0"><string>Primary</string></property></widget>
+            </item>
+            <item>
+              <widget class="QPushButton" name="simulationButton">
+                <property name="text">
+                  <string>Simulation</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QPushButton" name="disconnectButton">
+                <property name="text">
+                  <string>Disconnect</string>
+                </property>
+              </widget>
+            </item>
+          </layout>
+        </item>
+        <item>
+          <widget class="QLabel" name="status">
+            <property name="text">
+              <string>Disconnected</string>
+            </property>
+          <property name="role" stdset="0"><string>StatusPill</string></property></widget>
+        </item>
+        <item>
+          <widget class="QTabWidget" name="tabs" />
+        </item>
+      </layout>
+    </widget>
+  <resources />
+  <connections />
+</ui>

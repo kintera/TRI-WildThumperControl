@@ -1,0 +1,605 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>Drive</class>
+  <widget class="QWidget" name="Drive">
+    <layout class="QVBoxLayout" name="driveLayout">
+      <item>
+        <layout class="QHBoxLayout" name="dashboard">
+          <item>
+            <layout class="QVBoxLayout" name="leftDashboard">
+              <item>
+                <layout class="QGridLayout" name="instruments" columnstretch="1,1" rowstretch="0,1">
+                  <item row="0" column="0">
+                    <widget class="QLabel" name="compassTitle">
+                      <property name="text">
+                        <string>Compass</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                      </property>
+                      <property name="role" stdset="0">
+                        <string>InstrumentTitle</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item row="1" column="0">
+                    <widget class="Compass" name="compass">
+                      <property name="sizePolicy">
+                        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                        </sizepolicy>
+                      </property>
+                    </widget>
+                  </item>
+                  <item row="0" column="1">
+                    <widget class="QLabel" name="proximityTitle">
+                      <property name="text">
+                        <string>Unit Tilt</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                      </property>
+                      <property name="role" stdset="0">
+                        <string>InstrumentTitle</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item row="1" column="1">
+                    <widget class="Attitude" name="attitude">
+                      <property name="sizePolicy">
+                        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                        </sizepolicy>
+                      </property>
+                    </widget>
+                  </item>
+                </layout>
+              </item>
+              <item>
+                <layout class="QHBoxLayout" name="stickRow">
+                  <item>
+                    <layout class="QVBoxLayout" name="stickColumn">
+                      <item>
+                        <widget class="QLabel" name="stickTitle">
+                          <property name="text">
+                            <string>Controller input</string>
+                          </property>
+                          <property name="alignment">
+                            <set>Qt::AlignCenter</set>
+                          </property>
+                          <property name="role" stdset="0">
+                            <string>InstrumentTitle</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="Stick" name="stick" />
+                      </item>
+                    </layout>
+                  </item>
+                  <item>
+                    <layout class="QVBoxLayout" name="hatColumn">
+                      <item>
+                        <widget class="QLabel" name="hatTitle">
+                          <property name="text">
+                            <string>D-pad</string>
+                          </property>
+                          <property name="alignment">
+                            <set>Qt::AlignCenter</set>
+                          </property>
+                          <property name="role" stdset="0">
+                            <string>InstrumentTitle</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="HatIndicator" name="hatIndicator" />
+                      </item>
+                    </layout>
+                  </item>
+                  <item>
+                    <layout class="QVBoxLayout" name="rightStickColumn">
+                      <item>
+                        <widget class="QLabel" name="rightStickTitle">
+                          <property name="text">
+                            <string>Right stick</string>
+                          </property>
+                          <property name="role" stdset="0">
+                            <string>InstrumentTitle</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="Stick" name="rightStick" />
+                      </item>
+                    </layout>
+                  </item>
+                  <item>
+                    <layout class="QVBoxLayout" name="throttleGaugeColumn">
+                      <item>
+                        <widget class="QLabel" name="throttleGaugeTitle">
+                          <property name="text">
+                            <string>Throttle demand</string>
+                          </property>
+                          <property name="alignment">
+                            <set>Qt::AlignCenter</set>
+                          </property>
+                          <property name="role" stdset="0">
+                            <string>InstrumentTitle</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="Throttle" name="throttleGauge" />
+                      </item>
+                    </layout>
+                  </item>
+                </layout>
+              </item>
+              <item>
+                <layout class="QHBoxLayout" name="infoRow">
+                  <property name="spacing">
+                    <number>12</number>
+                  </property>
+                  <item>
+                    <widget class="QLabel" name="powerlabel">
+                      <property name="text">
+                        <string>Battery unavailable</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QLabel" name="gpsLabel">
+                      <property name="text">
+                        <string>GPS unavailable</string>
+                      </property>
+                      <property name="alignment">
+                        <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                      </property>
+                      <property name="role" stdset="0">
+                        <string>Hint</string>
+                      </property>
+                    </widget>
+                  </item>
+                </layout>
+              </item>
+              <item>
+                <widget class="QLabel" name="deadmanLabel">
+                  <property name="text">
+                    <string>Deadman: RELEASED</string>
+                  </property>
+                  <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                  </property>
+                  <property name="role" stdset="0">
+                    <string>StatusPill</string>
+                  </property>
+                  <property name="state" stdset="0">
+                    <string>error</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="armFeedback">
+                  <property name="text">
+                    <string>Connect or select Simulation to arm.</string>
+                  </property>
+                  <property name="wordWrap">
+                    <bool>true</bool>
+                  </property>
+                  <property name="role" stdset="0">
+                    <string>Hint</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <layout class="QHBoxLayout" name="controls">
+                  <item>
+                    <layout class="QVBoxLayout" name="driveOptions">
+                      <item>
+                        <widget class="QComboBox" name="mode">
+                          <item>
+                            <property name="text">
+                              <string>Touch / keyboard</string>
+                            </property>
+                          </item>
+                          <item>
+                            <property name="text">
+                              <string>Gamepad</string>
+                            </property>
+                          </item>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QLabel" name="speed_label">
+                          <property name="text">
+                            <string>Power limit: 30%</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QSlider" name="speed">
+                          <property name="minimum">
+                            <number>0</number>
+                          </property>
+                          <property name="maximum">
+                            <number>400</number>
+                          </property>
+                          <property name="value">
+                            <number>120</number>
+                          </property>
+                          <property name="orientation">
+                            <enum>Qt::Horizontal</enum>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QPushButton" name="armButton">
+                          <property name="text">
+                            <string>ARM</string>
+                          </property>
+                          <property name="role" stdset="0">
+                            <string>Primary</string>
+                          </property>
+                        </widget>
+                      </item>
+                    </layout>
+                  </item>
+                  <item>
+                    <layout class="QGridLayout" name="buttons">
+                      <item row="0" column="0">
+                        <widget class="QPushButton" name="spinL">
+                          <property name="text">
+                            <string>Spin L</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="0" column="1">
+                        <widget class="QPushButton" name="forward">
+                          <property name="text">
+                            <string>Forward</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="0" column="2">
+                        <widget class="QPushButton" name="spinR">
+                          <property name="text">
+                            <string>Spin R</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="1" column="0">
+                        <widget class="QPushButton" name="left">
+                          <property name="text">
+                            <string>Left</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="1" column="1">
+                        <widget class="QPushButton" name="stopButton">
+                          <property name="text">
+                            <string>STOP</string>
+                          </property>
+                          <property name="role" stdset="0">
+                            <string>Danger</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="1" column="2">
+                        <widget class="QPushButton" name="right">
+                          <property name="text">
+                            <string>Right</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="2" column="1">
+                        <widget class="QPushButton" name="reverse">
+                          <property name="text">
+                            <string>Reverse</string>
+                          </property>
+                        </widget>
+                      </item>
+                    </layout>
+                  </item>
+                </layout>
+              </item>
+              <item>
+                <widget class="QLabel" name="hint">
+                  <property name="text">
+                    <string>WASD / Q E • Esc stops • Blue raw input / green effective command (throttle bar shows commanded power)</string>
+                  </property>
+                  <property name="role" stdset="0">
+                    <string>Hint</string>
+                  </property>
+                </widget>
+              </item>
+            </layout>
+          </item>
+          <item>
+            <layout class="QVBoxLayout" name="rightDashboard" stretch="0,1,0,0,0">
+              <property name="spacing">
+                <number>6</number>
+              </property>
+              <item>
+                <layout class="QHBoxLayout" name="mapToolbar">
+                  <item>
+                    <widget class="QLabel" name="mapTitle">
+                      <property name="text">
+                        <string>Robot sensor map</string>
+                      </property>
+                      <property name="sizePolicy">
+                        <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                        </sizepolicy>
+                      </property>
+                      <property name="role" stdset="0">
+                        <string>InstrumentTitle</string>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QPushButton" name="mapEdit">
+                      <property name="text">
+                        <string>Edit</string>
+                      </property>
+                      <property name="sizePolicy">
+                        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                        </sizepolicy>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QPushButton" name="mapAdd">
+                      <property name="text">
+                        <string>Add</string>
+                      </property>
+                      <property name="sizePolicy">
+                        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                        </sizepolicy>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QPushButton" name="mapRemove">
+                      <property name="text">
+                        <string>Remove</string>
+                      </property>
+                      <property name="sizePolicy">
+                        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                        </sizepolicy>
+                      </property>
+                    </widget>
+                  </item>
+                  <item>
+                    <widget class="QPushButton" name="mapCancel">
+                      <property name="text">
+                        <string>Cancel</string>
+                      </property>
+                      <property name="sizePolicy">
+                        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                          <horstretch>0</horstretch>
+                          <verstretch>0</verstretch>
+                        </sizepolicy>
+                      </property>
+                    </widget>
+                  </item>
+                </layout>
+              </item>
+              <item>
+                <widget class="RobotMap" name="robotMap">
+                  <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                    </sizepolicy>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QFrame" name="sensorLegendBar">
+                  <property name="role" stdset="0">
+                    <string>SensorLegendBar</string>
+                  </property>
+                  <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                    </sizepolicy>
+                  </property>
+                  <property name="maximumSize">
+                    <size>
+                      <width>16777215</width>
+                      <height>32</height>
+                    </size>
+                  </property>
+                  <layout class="QHBoxLayout" name="sensorLegendLayout">
+                    <property name="leftMargin">
+                      <number>6</number>
+                    </property>
+                    <property name="rightMargin">
+                      <number>6</number>
+                    </property>
+                    <property name="topMargin">
+                      <number>4</number>
+                    </property>
+                    <property name="bottomMargin">
+                      <number>4</number>
+                    </property>
+                    <property name="spacing">
+                      <number>4</number>
+                    </property>
+                    <item>
+                      <widget class="QLabel" name="legend_ok">
+                        <property name="role" stdset="0">
+                          <string>SensorLegend</string>
+                        </property>
+                        <property name="state" stdset="0">
+                          <string>ok</string>
+                        </property>
+                        <property name="text">
+                          <string>● Clear</string>
+                        </property>
+                        <property name="alignment">
+                          <set>Qt::AlignCenter</set>
+                        </property>
+                        <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                          </sizepolicy>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QLabel" name="legend_warn">
+                        <property name="role" stdset="0">
+                          <string>SensorLegend</string>
+                        </property>
+                        <property name="state" stdset="0">
+                          <string>warn</string>
+                        </property>
+                        <property name="text">
+                          <string>● Hazard</string>
+                        </property>
+                        <property name="alignment">
+                          <set>Qt::AlignCenter</set>
+                        </property>
+                        <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                          </sizepolicy>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QLabel" name="legend_error">
+                        <property name="role" stdset="0">
+                          <string>SensorLegend</string>
+                        </property>
+                        <property name="state" stdset="0">
+                          <string>error</string>
+                        </property>
+                        <property name="text">
+                          <string>● Blocked</string>
+                        </property>
+                        <property name="alignment">
+                          <set>Qt::AlignCenter</set>
+                        </property>
+                        <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                          </sizepolicy>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QLabel" name="legend_offline">
+                        <property name="role" stdset="0">
+                          <string>SensorLegend</string>
+                        </property>
+                        <property name="state" stdset="0">
+                          <string>offline</string>
+                        </property>
+                        <property name="text">
+                          <string>● Offline</string>
+                        </property>
+                        <property name="alignment">
+                          <set>Qt::AlignCenter</set>
+                        </property>
+                        <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                          </sizepolicy>
+                        </property>
+                      </widget>
+                    </item>
+                  </layout>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="sensorStatusTitle">
+                  <property name="text">
+                    <string>Sensor status</string>
+                  </property>
+                  <property name="sizePolicy">
+                    <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                    </sizepolicy>
+                  </property>
+                  <property name="role" stdset="0">
+                    <string>InstrumentTitle</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="SensorStatusPanel" name="sensorStatusPanel">
+                  <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                    </sizepolicy>
+                  </property>
+                </widget>
+              </item>
+            </layout>
+          </item>
+        </layout>
+      </item>
+    </layout>
+  </widget>
+  <customwidgets>
+    <customwidget>
+      <class>Compass</class>
+      <extends>QWidget</extends>
+      <header>widgets.Compass</header>
+    </customwidget>
+    <customwidget>
+      <class>Attitude</class>
+      <extends>QWidget</extends>
+      <header>widgets.ArtificialHorizon</header>
+    </customwidget>
+    <customwidget>
+      <class>Stick</class>
+      <extends>QWidget</extends>
+      <header>widgets.StickIndicator</header>
+    </customwidget>
+    <customwidget>
+      <class>Throttle</class>
+      <extends>QWidget</extends>
+      <header>widgets.ThrottleIndicator</header>
+    </customwidget>
+    <customwidget>
+      <class>RobotMap</class>
+      <extends>QWidget</extends>
+      <header>widgets.RobotMap</header>
+    </customwidget>
+    <customwidget>
+      <class>HatIndicator</class>
+      <extends>QWidget</extends>
+      <header>widgets.HatIndicator</header>
+    </customwidget>
+    <customwidget>
+      <class>SensorStatusPanel</class>
+      <extends>QWidget</extends>
+      <header>widgets.SensorStatusPanel</header>
+    </customwidget>
+  </customwidgets>
+  <resources />
+  <connections />
+</ui>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>HelpDialog</class>
+ <widget class="QDialog" name="HelpDialog">
+  <property name="windowTitle"><string>About Wild Thumper</string></property>
+  <property name="minimumSize"><size><width>440</width><height>480</height></size></property>
+  <layout class="QVBoxLayout" name="aboutLayout">
+   <property name="spacing"><number>10</number></property>
+   <item alignment="Qt::AlignHCenter"><widget class="QLabel" name="logoLabel"><property name="minimumSize"><size><width>220</width><height>220</height></size></property><property name="maximumSize"><size><width>220</width><height>220</height></size></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+   <item><widget class="QLabel" name="titleLabel"><property name="role" stdset="0"><string>SectionTitle</string></property><property name="text"><string>Wild Thumper Control Station</string></property><property name="alignment"><set>Qt::AlignCenter</set></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item><widget class="QLabel" name="versionLabel"><property name="role" stdset="0"><string>Hint</string></property><property name="text"><string>v0.5 — Development</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+   <item><widget class="QLabel" name="helpText"><property name="text"><string>Robotics control and telemetry for the Wild Thumper 6WD.
+
+Select Simulation for offline testing. Configure your gamepad and sensors in Settings. Escape stops movement. See README.md for hardware and safety limitations.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item><widget class="QPushButton" name="closeButton"><property name="role" stdset="0"><string>Primary</string></property><property name="text"><string>Close</string></property></widget></item>
+  </layout>
+ </widget><resources/><connections/>
+</ui>

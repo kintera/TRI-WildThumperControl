@@ -1,0 +1,856 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>Settings</class>
+  <widget class="QDialog" name="Settings">
+    <layout class="QVBoxLayout" name="settingsLayout">
+      <item>
+        <widget class="QTabWidget" name="settingsTabs">
+          <widget class="QWidget" name="controllerPage">
+            <attribute name="title">
+              <string>Controller</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="controllerPageOuter">
+              <item>
+                <widget class="QScrollArea" name="controllerPageScroll">
+                  <property name="widgetResizable">
+                    <bool>true</bool>
+                  </property>
+                  <widget class="QWidget" name="controllerPageContent">
+                    <layout class="QVBoxLayout" name="controllerPageLayout">
+                      <item>
+                        <widget class="QLabel" name="device">
+                          <property name="text">
+                            <string>No controller</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QComboBox" name="drive_mode">
+                          <item>
+                            <property name="text">
+                              <string>Arcade — throttle / steering</string>
+                            </property>
+                          </item>
+                          <item>
+                            <property name="text">
+                              <string>Tank — independent sides</string>
+                            </property>
+                          </item>
+                        </widget>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="deadmanRow">
+                          <item>
+                            <widget class="QLabel" name="deadmanLabel">
+                              <property name="text">
+                                <string>Deadman button</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QComboBox" name="deadman" />
+                          </item>
+                          <item>
+                            <widget class="QPushButton" name="deadmanSet">
+                              <property name="text">
+                                <string>Set</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="stop_buttonRow">
+                          <item>
+                            <widget class="QLabel" name="stop_buttonLabel">
+                              <property name="text">
+                                <string>Stop button</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QComboBox" name="stop_button" />
+                          </item>
+                          <item>
+                            <widget class="QPushButton" name="stop_buttonSet">
+                              <property name="text">
+                                <string>Set</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="previewAxesRow">
+                          <item>
+                            <widget class="QLabel" name="previewLeftXLabel">
+                              <property name="text">
+                                <string>Test left X</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QComboBox" name="previewLeftX" />
+                          </item>
+                          <item>
+                            <widget class="QLabel" name="previewRightXLabel">
+                              <property name="text">
+                                <string>Test right X</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QComboBox" name="previewRightX" />
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <widget class="GamepadPreview" name="gamepadPreview" />
+                      </item>
+                      <item>
+                        <widget class="QLabel" name="live">
+                          <property name="text">
+                            <string>No controller input</string>
+                          </property>
+                          <property name="wordWrap">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+          <widget class="QWidget" name="axesPage">
+            <attribute name="title">
+              <string>Axes / dead zones</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="axesPageOuter">
+              <item>
+                <widget class="QScrollArea" name="axesPageScroll">
+                  <property name="widgetResizable">
+                    <bool>true</bool>
+                  </property>
+                  <widget class="QWidget" name="axesPageContent">
+                    <layout class="QVBoxLayout" name="axesPageLayout">
+                      <item>
+                        <layout class="QHBoxLayout" name="throttle_axisRow">
+                          <item>
+                            <widget class="QLabel" name="throttle_axisLabel">
+                              <property name="text">
+                                <string>Arcade throttle</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QComboBox" name="throttle_axis" />
+                          </item>
+                          <item>
+                            <widget class="QPushButton" name="throttle_axisSet">
+                              <property name="text">
+                                <string>Set</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="throttle_axisOptions">
+                          <item>
+                            <widget class="QCheckBox" name="invert_throttle">
+                              <property name="text">
+                                <string>Invert</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QLabel" name="deadzoneLabel">
+                              <property name="text">
+                                <string>Dead zone (0–0.50)</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QDoubleSpinBox" name="deadzone">
+                              <property name="maximum">
+                                <double>0.5</double>
+                              </property>
+                              <property name="singleStep">
+                                <double>0.01</double>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="steering_axisRow">
+                          <item>
+                            <widget class="QLabel" name="steering_axisLabel">
+                              <property name="text">
+                                <string>Arcade steering</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QComboBox" name="steering_axis" />
+                          </item>
+                          <item>
+                            <widget class="QPushButton" name="steering_axisSet">
+                              <property name="text">
+                                <string>Set</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="steering_axisOptions">
+                          <item>
+                            <widget class="QCheckBox" name="invert_steering">
+                              <property name="text">
+                                <string>Invert</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QLabel" name="steering_deadzoneLabel">
+                              <property name="text">
+                                <string>Dead zone (0–0.50)</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QDoubleSpinBox" name="steering_deadzone">
+                              <property name="maximum">
+                                <double>0.5</double>
+                              </property>
+                              <property name="singleStep">
+                                <double>0.01</double>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="left_axisRow">
+                          <item>
+                            <widget class="QLabel" name="left_axisLabel">
+                              <property name="text">
+                                <string>Tank left</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QComboBox" name="left_axis" />
+                          </item>
+                          <item>
+                            <widget class="QPushButton" name="left_axisSet">
+                              <property name="text">
+                                <string>Set</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="left_axisOptions">
+                          <item>
+                            <widget class="QCheckBox" name="invert_left">
+                              <property name="text">
+                                <string>Invert</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QLabel" name="left_deadzoneLabel">
+                              <property name="text">
+                                <string>Dead zone (0–0.50)</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QDoubleSpinBox" name="left_deadzone">
+                              <property name="maximum">
+                                <double>0.5</double>
+                              </property>
+                              <property name="singleStep">
+                                <double>0.01</double>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="right_axisRow">
+                          <item>
+                            <widget class="QLabel" name="right_axisLabel">
+                              <property name="text">
+                                <string>Tank right</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QComboBox" name="right_axis" />
+                          </item>
+                          <item>
+                            <widget class="QPushButton" name="right_axisSet">
+                              <property name="text">
+                                <string>Set</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="right_axisOptions">
+                          <item>
+                            <widget class="QCheckBox" name="invert_right">
+                              <property name="text">
+                                <string>Invert</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QLabel" name="right_deadzoneLabel">
+                              <property name="text">
+                                <string>Dead zone (0–0.50)</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QDoubleSpinBox" name="right_deadzone">
+                              <property name="maximum">
+                                <double>0.5</double>
+                              </property>
+                              <property name="singleStep">
+                                <double>0.01</double>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                    </layout>
+                  </widget>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+          <widget class="QWidget" name="powerPage">
+            <attribute name="title">
+              <string>Power / D-pad</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="powerPageOuter">
+              <item>
+                <widget class="QScrollArea" name="powerPageScroll">
+                  <property name="widgetResizable">
+                    <bool>true</bool>
+                  </property>
+                  <widget class="QWidget" name="powerPageContent">
+                    <layout class="QVBoxLayout" name="powerPageLayout">
+                      <item>
+                        <layout class="QHBoxLayout" name="smoothingRow">
+                          <item>
+                            <widget class="QLabel" name="smoothingLabel">
+                              <property name="text">
+                                <string>Input smoothing (0 = off)</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QSlider" name="smoothing_ms">
+                              <property name="orientation">
+                                <enum>Qt::Horizontal</enum>
+                              </property>
+                              <property name="minimum">
+                                <number>0</number>
+                              </property>
+                              <property name="maximum">
+                                <number>2000</number>
+                              </property>
+                              <property name="singleStep">
+                                <number>50</number>
+                              </property>
+                              <property name="pageStep">
+                                <number>100</number>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QLabel" name="smoothingValue">
+                              <property name="text">
+                                <string>400 ms</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <widget class="QLabel" name="smoothingHint">
+                          <property name="text">
+                            <string>Time from zero to full motor command. Neutral and safety stops bypass smoothing.</string>
+                          </property>
+                          <property name="wordWrap">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="base_powerRow">
+                          <item>
+                            <widget class="QLabel" name="base_powerLabel">
+                              <property name="text">
+                                <string>Normal power ceiling</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QSpinBox" name="base_power">
+                              <property name="minimum">
+                                <number>0</number>
+                              </property>
+                              <property name="maximum">
+                                <number>100</number>
+                              </property>
+                              <property name="suffix">
+                                <string>%</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="boost_powerRow">
+                          <item>
+                            <widget class="QLabel" name="boost_powerLabel">
+                              <property name="text">
+                                <string>Additional boost</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QSpinBox" name="boost_power">
+                              <property name="minimum">
+                                <number>0</number>
+                              </property>
+                              <property name="maximum">
+                                <number>100</number>
+                              </property>
+                              <property name="suffix">
+                                <string>%</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="boost_axisRow">
+                          <item>
+                            <widget class="QLabel" name="boost_axisLabel">
+                              <property name="text">
+                                <string>Boost axis (optional)</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QComboBox" name="boost_axis" />
+                          </item>
+                          <item>
+                            <widget class="QPushButton" name="boost_axisSet">
+                              <property name="text">
+                                <string>Set</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <widget class="QLabel" name="boostRestLabel">
+                          <property name="text">
+                            <string>Boost axis rest position</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QComboBox" name="boost_rest">
+                          <item>
+                            <property name="text">
+                              <string>−1 (trigger)</string>
+                            </property>
+                          </item>
+                          <item>
+                            <property name="text">
+                              <string>+1 (trigger)</string>
+                            </property>
+                          </item>
+                          <item>
+                            <property name="text">
+                              <string>Center, positive</string>
+                            </property>
+                          </item>
+                          <item>
+                            <property name="text">
+                              <string>Center, negative</string>
+                            </property>
+                          </item>
+                        </widget>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="boost_deadzoneRow">
+                          <item>
+                            <widget class="QLabel" name="boost_deadzoneLabel">
+                              <property name="text">
+                                <string>Boost dead zone</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QDoubleSpinBox" name="boost_deadzone">
+                              <property name="minimum">
+                                <double>0</double>
+                              </property>
+                              <property name="maximum">
+                                <double>0.5</double>
+                              </property>
+                              <property name="singleStep">
+                                <double>0.01</double>
+                              </property>
+                              <property name="decimals">
+                                <number>2</number>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="crawl_powerRow">
+                          <item>
+                            <widget class="QLabel" name="crawl_powerLabel">
+                              <property name="text">
+                                <string>D-pad crawl speed</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QSlider" name="crawl_power">
+                              <property name="orientation">
+                                <enum>Qt::Horizontal</enum>
+                              </property>
+                              <property name="minimum">
+                                <number>10</number>
+                              </property>
+                              <property name="maximum">
+                                <number>25</number>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QLabel" name="crawl_powerValue">
+                              <property name="text">
+                                <string>15%</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="crawlRatioRow">
+                          <item>
+                            <widget class="QLabel" name="crawlRatioLabel">
+                              <property name="text">
+                                <string>Diagonal inner wheel ratio</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QComboBox" name="crawl_divisor" />
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <widget class="QLabel" name="crawlRatioExample">
+                          <property name="text">
+                            <string>Forward-left: +5% / +15% (left / right)</string>
+                          </property>
+                          <property name="wordWrap">
+                            <bool>true</bool>
+                          </property>
+                          <property name="role" stdset="0">
+                            <string>Hint</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="dpad_hatRow">
+                          <item>
+                            <widget class="QLabel" name="dpad_hatLabel">
+                              <property name="text">
+                                <string>D-pad hat index</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QComboBox" name="dpad_hat" />
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="dpad_upRow">
+                          <item>
+                            <widget class="QLabel" name="dpad_upLabel">
+                              <property name="text">
+                                <string>Up button</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QComboBox" name="dpad_up" />
+                          </item>
+                          <item>
+                            <widget class="QPushButton" name="dpad_upSet">
+                              <property name="text">
+                                <string>Set</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="dpad_downRow">
+                          <item>
+                            <widget class="QLabel" name="dpad_downLabel">
+                              <property name="text">
+                                <string>Down button</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QComboBox" name="dpad_down" />
+                          </item>
+                          <item>
+                            <widget class="QPushButton" name="dpad_downSet">
+                              <property name="text">
+                                <string>Set</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="dpad_leftRow">
+                          <item>
+                            <widget class="QLabel" name="dpad_leftLabel">
+                              <property name="text">
+                                <string>Left button</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QComboBox" name="dpad_left" />
+                          </item>
+                          <item>
+                            <widget class="QPushButton" name="dpad_leftSet">
+                              <property name="text">
+                                <string>Set</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="dpad_rightRow">
+                          <item>
+                            <widget class="QLabel" name="dpad_rightLabel">
+                              <property name="text">
+                                <string>Right button</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QComboBox" name="dpad_right" />
+                          </item>
+                          <item>
+                            <widget class="QPushButton" name="dpad_rightSet">
+                              <property name="text">
+                                <string>Set</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                    </layout>
+                  </widget>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+          <widget class="QWidget" name="sensorPage">
+            <attribute name="title">
+              <string>Sensors</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="sensorPageOuter">
+              <item>
+                <widget class="QScrollArea" name="sensorPageScroll">
+                  <property name="widgetResizable">
+                    <bool>true</bool>
+                  </property>
+                  <widget class="QWidget" name="sensorPageContent">
+                    <layout class="QVBoxLayout" name="sensorPageLayout">
+                      <item>
+                        <widget class="SensorSettings" name="sensorEditor" />
+                      </item>
+                    </layout>
+                  </widget>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+          <widget class="QWidget" name="connectionPage">
+            <attribute name="title">
+              <string>Communications</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="connectionPageOuter">
+              <item>
+                <widget class="QScrollArea" name="connectionPageScroll">
+                  <property name="widgetResizable">
+                    <bool>true</bool>
+                  </property>
+                  <widget class="QWidget" name="connectionPageContent">
+                    <layout class="QVBoxLayout" name="connectionPageLayout">
+                      <item>
+                        <widget class="QLabel" name="connectionInfo">
+                          <property name="text">
+                            <string>Serial connection settings are applied from the Drive workspace. XBee transparent mode is supported.</string>
+                          </property>
+                          <property name="wordWrap">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QLabel" name="baudLabel">
+                          <property name="text">
+                            <string>Preferred baud rate</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QComboBox" name="preferredBaud">
+                          <item>
+                            <property name="text">
+                              <string>19200</string>
+                            </property>
+                          </item>
+                          <item>
+                            <property name="text">
+                              <string>115200</string>
+                            </property>
+                          </item>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QLabel" name="portLabel">
+                          <property name="text">
+                            <string>Preferred serial port</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QLineEdit" name="preferredPort" />
+                      </item>
+                    </layout>
+                  </widget>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+          <widget class="QWidget" name="generalPage">
+            <attribute name="title">
+              <string>General</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="generalPageOuter">
+              <item>
+                <widget class="QScrollArea" name="generalPageScroll">
+                  <property name="widgetResizable">
+                    <bool>true</bool>
+                  </property>
+                  <widget class="QWidget" name="generalPageContent">
+                    <layout class="QVBoxLayout" name="generalPageLayout">
+                      <item>
+                        <widget class="QLabel" name="versionInfo">
+                          <property name="text">
+                            <string>Wild Thumper v0.5 development — original purple theme.</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QLabel" name="safetyInfo">
+                          <property name="text">
+                            <string>Mapping changes and configuration editing disarm the robot. Physical interlocks remain robot-side.</string>
+                          </property>
+                          <property name="wordWrap">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+        </widget>
+      </item>
+      <item>
+        <widget class="QLabel" name="learnHint">
+          <property name="text">
+            <string>Select Set, then move the requested axis or press a button.</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <layout class="QHBoxLayout" name="actions">
+          <item>
+            <widget class="QPushButton" name="applyButton">
+              <property name="text">
+                <string>Apply and Save</string>
+              </property>
+              <property name="role" stdset="0">
+                <string>Primary</string>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="defaultsButton">
+              <property name="text">
+                <string>Controller defaults</string>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="cancelButton">
+              <property name="text">
+                <string>Cancel</string>
+              </property>
+            </widget>
+          </item>
+        </layout>
+      </item>
+    </layout>
+  </widget>
+  <resources />
+  <connections />
+  <customwidgets>
+    <customwidget>
+      <class>GamepadPreview</class>
+      <extends>QWidget</extends>
+      <header>widgets.GamepadPreview</header>
+    </customwidget>
+    <customwidget>
+      <class>SensorSettings</class>
+      <extends>QWidget</extends>
+      <header>utils.sensor_settings</header>
+    </customwidget>
+  </customwidgets>
+</ui>

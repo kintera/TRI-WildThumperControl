@@ -1,0 +1,362 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>SensorSettings</class>
+  <widget class="QWidget" name="SensorSettings">
+    <layout class="QVBoxLayout" name="sensorLayout">
+      <item>
+        <widget class="QLabel" name="sensorIntro">
+          <property name="text">
+            <string>Configure the sensors on your robot map. Channel is the telemetry sensor ID. Changes are staged until Apply and Save.</string>
+          </property>
+          <property name="wordWrap">
+            <bool>true</bool>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <layout class="QHBoxLayout" name="profileButtons">
+          <item>
+            <widget class="QPushButton" name="loadProfile">
+              <property name="text">
+                <string>Load configuration…</string>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="saveProfile">
+              <property name="text">
+                <string>Save configuration…</string>
+              </property>
+            </widget>
+          </item>
+        </layout>
+      </item>
+      <item>
+        <layout class="QHBoxLayout" name="sensorButtons">
+          <item>
+            <widget class="QComboBox" name="sensorSelect" />
+          </item>
+          <item>
+            <widget class="QPushButton" name="addSensor">
+              <property name="text">
+                <string>Add</string>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="removeSensor">
+              <property name="text">
+                <string>Remove</string>
+              </property>
+            </widget>
+          </item>
+        </layout>
+      </item>
+      <item>
+        <widget class="QWidget" name="sensorFields">
+          <layout class="QFormLayout" name="sensorForm">
+            <item row="0" column="0">
+              <widget class="QLabel" name="nameLabel">
+                <property name="text">
+                  <string>Name</string>
+                </property>
+              </widget>
+            </item>
+            <item row="0" column="1">
+              <widget class="QLineEdit" name="name">
+                <property name="maxLength">
+                  <number>24</number>
+                </property>
+              </widget>
+            </item>
+            <item row="1" column="0">
+              <widget class="QLabel" name="channelLabel">
+                <property name="text">
+                  <string>Telemetry channel / ID</string>
+                </property>
+              </widget>
+            </item>
+            <item row="1" column="1">
+              <widget class="QSpinBox" name="channel">
+                <property name="minimum">
+                  <number>1</number>
+                </property>
+                <property name="maximum">
+                  <number>255</number>
+                </property>
+                <property name="singleStep">
+                  <number>1</number>
+                </property>
+              </widget>
+            </item>
+            <item row="2" column="0">
+              <widget class="QLabel" name="sensorTypeLabel">
+                <property name="text">
+                  <string>Type</string>
+                </property>
+              </widget>
+            </item>
+            <item row="2" column="1">
+              <widget class="QComboBox" name="sensorType" />
+            </item>
+            <item row="3" column="0">
+              <widget class="QLabel" name="unitsLabel">
+                <property name="text">
+                  <string>Units</string>
+                </property>
+              </widget>
+            </item>
+            <item row="3" column="1">
+              <widget class="QComboBox" name="units" />
+            </item>
+            <item row="4" column="0">
+              <widget class="QLabel" name="notesLabel">
+                <property name="text">
+                  <string>Mount / wiring notes</string>
+                </property>
+              </widget>
+            </item>
+            <item row="4" column="1">
+              <widget class="QLineEdit" name="notes">
+                <property name="maxLength">
+                  <number>256</number>
+                </property>
+              </widget>
+            </item>
+            <item row="5" column="0">
+              <widget class="QLabel" name="readingLabel">
+                <property name="text">
+                  <string>Live reading</string>
+                </property>
+              </widget>
+            </item>
+            <item row="5" column="1">
+              <widget class="QLabel" name="reading">
+                <property name="text">
+                  <string>—</string>
+                </property>
+              </widget>
+            </item>
+            <item row="6" column="0">
+              <widget class="QLabel" name="xLabel">
+                <property name="text">
+                  <string>Pill X (normalized)</string>
+                </property>
+              </widget>
+            </item>
+            <item row="6" column="1">
+              <widget class="QDoubleSpinBox" name="x">
+                <property name="decimals">
+                  <number>6</number>
+                </property>
+                <property name="minimum">
+                  <double>0.02</double>
+                </property>
+                <property name="maximum">
+                  <double>0.98</double>
+                </property>
+                <property name="singleStep">
+                  <double>0.01</double>
+                </property>
+              </widget>
+            </item>
+            <item row="7" column="0">
+              <widget class="QLabel" name="yLabel">
+                <property name="text">
+                  <string>Pill Y (normalized)</string>
+                </property>
+              </widget>
+            </item>
+            <item row="7" column="1">
+              <widget class="QDoubleSpinBox" name="y">
+                <property name="decimals">
+                  <number>6</number>
+                </property>
+                <property name="minimum">
+                  <double>0.02</double>
+                </property>
+                <property name="maximum">
+                  <double>0.98</double>
+                </property>
+                <property name="singleStep">
+                  <double>0.01</double>
+                </property>
+              </widget>
+            </item>
+            <item row="8" column="0">
+              <widget class="QLabel" name="pill_angleLabel">
+                <property name="text">
+                  <string>Pill rotation (°)</string>
+                </property>
+              </widget>
+            </item>
+            <item row="8" column="1">
+              <widget class="QSpinBox" name="pill_angle">
+                <property name="minimum">
+                  <number>0</number>
+                </property>
+                <property name="maximum">
+                  <number>355</number>
+                </property>
+                <property name="singleStep">
+                  <number>5</number>
+                </property>
+              </widget>
+            </item>
+            <item row="9" column="0">
+              <widget class="QLabel" name="cone_xLabel">
+                <property name="text">
+                  <string>Cone X (normalized)</string>
+                </property>
+              </widget>
+            </item>
+            <item row="9" column="1">
+              <widget class="QDoubleSpinBox" name="cone_x">
+                <property name="decimals">
+                  <number>6</number>
+                </property>
+                <property name="minimum">
+                  <double>0.02</double>
+                </property>
+                <property name="maximum">
+                  <double>0.98</double>
+                </property>
+                <property name="singleStep">
+                  <double>0.01</double>
+                </property>
+              </widget>
+            </item>
+            <item row="10" column="0">
+              <widget class="QLabel" name="cone_yLabel">
+                <property name="text">
+                  <string>Cone Y (normalized)</string>
+                </property>
+              </widget>
+            </item>
+            <item row="10" column="1">
+              <widget class="QDoubleSpinBox" name="cone_y">
+                <property name="decimals">
+                  <number>6</number>
+                </property>
+                <property name="minimum">
+                  <double>0.02</double>
+                </property>
+                <property name="maximum">
+                  <double>0.98</double>
+                </property>
+                <property name="singleStep">
+                  <double>0.01</double>
+                </property>
+              </widget>
+            </item>
+            <item row="11" column="0">
+              <widget class="QLabel" name="cone_angleLabel">
+                <property name="text">
+                  <string>Cone rotation (°)</string>
+                </property>
+              </widget>
+            </item>
+            <item row="11" column="1">
+              <widget class="QSpinBox" name="cone_angle">
+                <property name="minimum">
+                  <number>0</number>
+                </property>
+                <property name="maximum">
+                  <number>355</number>
+                </property>
+                <property name="singleStep">
+                  <number>5</number>
+                </property>
+              </widget>
+            </item>
+            <item row="12" column="0">
+              <widget class="QLabel" name="spreadLabel">
+                <property name="text">
+                  <string>Cone spread (°)</string>
+                </property>
+              </widget>
+            </item>
+            <item row="12" column="1">
+              <widget class="QSpinBox" name="spread">
+                <property name="minimum">
+                  <number>5</number>
+                </property>
+                <property name="maximum">
+                  <number>180</number>
+                </property>
+                <property name="singleStep">
+                  <number>5</number>
+                </property>
+              </widget>
+            </item>
+            <item row="13" column="0">
+              <widget class="QLabel" name="lengthLabel">
+                <property name="text">
+                  <string>Cone length (map units)</string>
+                </property>
+              </widget>
+            </item>
+            <item row="13" column="1">
+              <widget class="QDoubleSpinBox" name="length">
+                <property name="decimals">
+                  <number>3</number>
+                </property>
+                <property name="minimum">
+                  <double>15</double>
+                </property>
+                <property name="maximum">
+                  <double>150</double>
+                </property>
+                <property name="singleStep">
+                  <double>5</double>
+                </property>
+              </widget>
+            </item>
+            <item row="14" column="0">
+              <widget class="QLabel" name="linkedLabel">
+                <property name="text">
+                  <string>Link cone to pill</string>
+                </property>
+              </widget>
+            </item>
+            <item row="14" column="1">
+              <widget class="QCheckBox" name="linked" />
+            </item>
+            <item row="15" column="0">
+              <widget class="QLabel" name="directionalLabel">
+                <property name="text">
+                  <string>Show detection cone</string>
+                </property>
+              </widget>
+            </item>
+            <item row="15" column="1">
+              <widget class="QCheckBox" name="directional" />
+            </item>
+          </layout>
+        </widget>
+      </item>
+      <item>
+        <widget class="QLabel" name="sensorSafety">
+          <property name="text">
+            <string>Display configuration only. Changing a channel, type or removing a sensor here does not alter robot firmware or disable its interlocks. Inclination zeroing is not yet supported by firmware.</string>
+          </property>
+          <property name="wordWrap">
+            <bool>true</bool>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QPushButton" name="saveSettings">
+          <property name="text">
+            <string>Apply and Save Settings</string>
+          </property>
+          <property name="role" stdset="0">
+            <string>Primary</string>
+          </property>
+        </widget>
+      </item>
+    </layout>
+  </widget>
+  <resources />
+  <connections />
+</ui>

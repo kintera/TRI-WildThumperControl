@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+  <class>Telemetry</class>
+  <widget class="QWidget" name="Telemetry">
+    <layout class="QVBoxLayout" name="telemetryLayout">
+      <item>
+        <widget class="QTableWidget" name="wheels">
+          <property name="rowCount">
+            <number>6</number>
+          </property>
+          <property name="columnCount">
+            <number>3</number>
+          </property>
+          <column>
+            <property name="text">
+              <string>Wheel / bank</string>
+            </property>
+          </column>
+          <column>
+            <property name="text">
+              <string>Current</string>
+            </property>
+          </column>
+          <column>
+            <property name="text">
+              <string>Status</string>
+            </property>
+          </column>
+        </widget>
+      </item>
+      <item>
+        <widget class="QLabel" name="drive_label">
+          <property name="text">
+            <string>Applied motor power unavailable</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QLabel" name="energy_label">
+          <property name="text">
+            <string>Battery energy unavailable</string>
+          </property>
+        </widget>
+      </item>
+    </layout>
+  </widget>
+  <resources />
+  <connections />
+</ui>

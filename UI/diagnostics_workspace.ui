@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+  <class>Diagnostics</class>
+  <widget class="QWidget" name="Diagnostics">
+    <layout class="QVBoxLayout" name="diagLayout">
+      <item>
+        <widget class="QLabel" name="stats">
+          <property name="text">
+            <string />
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QPlainTextEdit" name="log">
+          <property name="readOnly">
+            <bool>true</bool>
+          </property>
+        </widget>
+      </item>
+    </layout>
+  </widget>
+  <resources />
+  <connections />
+</ui>

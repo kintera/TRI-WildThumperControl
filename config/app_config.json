@@ -1,0 +1,8 @@
+{
+  "app_name": "Wild Thumper Control Station",
+  "tagline": "ROBOTICS \u2022 CONTROL \u2022 TELEMETRY",
+  "version": "0.5",
+  "defaults": {
+    "mapping": "{}"
+  }
+}
