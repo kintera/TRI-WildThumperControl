@@ -1,5 +1,11 @@
 # Wild Thumper Control Station v0.5 — development
 
+<p align="center">
+  <img src="assets/app_icon.png" alt="Wild Thumper rover app icon" width="128">
+</p>
+
+![Wild Thumper Control Station splash artwork](assets/splash_background.png)
+
 Run `python main.py`. Startup checks every dependency in `requirements.txt` before importing the GUI. If a dependency cannot be imported, the application lists the affected packages and prints the install command for the current Python interpreter, then exits with status 1. It never installs dependencies automatically.
 
 Standard installation: `python -m pip install -r requirements.txt`. On Manjaro, prefer system packages (no virtual environment required):
