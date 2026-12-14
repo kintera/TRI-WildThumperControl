@@ -34,7 +34,7 @@ direct efficiency comparisons.
 
 | Candidate | Voltage | Gear ratio | No-load speed | Stall torque | Stall current | Encoder | Assessment |
 |---|---:|---:|---:|---:|---:|---|---|
-| [DAGU RS003A-encoder](https://www.robotshop.com/products/dagu-wild-thumper-encoders-rs003-enco-w-motor-751) | Verify exact motor revision | 75:1 | Verify | Verify | Verify | Dual Hall channels | Candidate for feedback while retaining the existing motor family; match installed gearing. |
+| [DAGU RS003A-encoder](https://www.robotshop.com/products/dagu-wild-thumper-encoders-rs003-enco-w-motor-751) | Verify exact motor revision | 75:1 | 133 RPM (owner-supplied) | Verify | Verify | Dual Hall channels | Candidate for feedback while retaining the existing motor family; match installed gearing. |
 | [Pololu #3476](https://www.pololu.com/product/3476) | 12 V | 62.5:1 | 220 RPM | 4.6 kg·cm | 1.6 A | No | Smaller 20 mm option; lower torque makes it a less attractive choice for this terrain platform. |
 | [Pololu #4846](https://www.pololu.com/product/4846/specs) | 12 V | 74.83:1 | 130 RPM | 22 kg·cm, extrapolated | 5 A | 48 counts/motor revolution | Leading candidate for evaluating a complete 12 V drivetrain conversion. |
 | [Pololu #3206](https://www.pololu.com/product/3206/specs) | 12 V | 74.83:1 | 130 RPM | 22 kg·cm, extrapolated | 5 A | No | Matching non-encoder option for wheels initially operated without individual feedback. |
