@@ -34,14 +34,38 @@ direct efficiency comparisons.
 
 | Candidate | Voltage | Gear ratio | No-load speed | Stall torque | Stall current | Encoder | Assessment |
 |---|---:|---:|---:|---:|---:|---|---|
-| [DAGU RS003A-encoder](https://www.robotshop.com/products/dagu-wild-thumper-encoders-rs003-enco-w-motor-751) | Verify exact motor revision | 75:1 | 133 RPM (owner-supplied) | Verify | Verify | Dual Hall channels | Candidate for feedback while retaining the existing motor family; match installed gearing. |
+| [DAGU RS003A-encoder](https://www.robotshop.com/products/dagu-wild-thumper-encoders-rs003-enco-w-motor-751) | 6 V RS003A reference; verify encoder revision | 75:1 | 133 RPM RS003A reference | Verify encoder assembly | Verify encoder assembly | Dual Hall channels | Candidate for feedback while retaining the existing motor family; match installed gearing. |
 | [Pololu #3476](https://www.pololu.com/product/3476) | 12 V | 62.5:1 | 220 RPM | 4.6 kg·cm | 1.6 A | No | Smaller 20 mm option; lower torque makes it a less attractive choice for this terrain platform. |
 | [Pololu #4846](https://www.pololu.com/product/4846/specs) | 12 V | 74.83:1 | 130 RPM | 22 kg·cm, extrapolated | 5 A | 48 counts/motor revolution | Leading candidate for evaluating a complete 12 V drivetrain conversion. |
 | [Pololu #3206](https://www.pololu.com/product/3206/specs) | 12 V | 74.83:1 | 130 RPM | 22 kg·cm, extrapolated | 5 A | No | Matching non-encoder option for wheels initially operated without individual feedback. |
 
-For comparison, Pololu lists the original 75:1 chassis motors at 160 RPM
+### DAGU RS003A reference
+
+[Jameco's RS003A listing, part 2150491](https://www.jameco.com/z/RS003A-Dagu-HiTech-Electronic-Motor-Geared-75-1-Ratio-133-RPM-6V-Steel-Gears-4mm-Shaft_2150491.html)
+provides a published reference for the owner's 133 RPM correction:
+
+| Specification | Jameco RS003A listing |
+|---|---:|
+| Rated voltage | 6 V; maximum 7.5 V |
+| Gear ratio | 75:1 nominal; 74.8:1 in the description |
+| Listed output speed | 133 RPM, +/-5% |
+| No-load current | 350 mA |
+| Stall current | 5.5 A |
+| Listed stall torque | 12 kg·cm |
+| Output shaft | 4 mm D-shaft |
+
+This is a base-motor listing, not confirmation that the separately sold
+RS003A-encoder assembly has identical electrical specifications. Confirm that
+assembly's exact motor revision before sizing its supply or protection. Jameco
+also labels some fields differently in its structured specifications; the values
+above follow its product overview and are not bench measurements.
+
+For a separate comparison, Pololu lists the original 75:1 chassis motors at 160 RPM
 no-load, 11 kg·cm stall torque and 6.6 A stall current at 7.2 V. Those reference
 figures do not establish the exact motor revision installed on this chassis.
+The Jameco 133 RPM figure is associated with a 6 V motor listing, while Pololu's
+160 RPM reference is specified at 7.2 V; retain those voltage conditions when
+comparing them.
 [Original chassis specifications](https://www.pololu.com/product/1563).
 
 ### Pololu #4846 fit and operating limits
