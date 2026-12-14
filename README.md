@@ -18,6 +18,13 @@ motor status without sensor readings, and retains arming, STOP, fault latching
 and a 250 ms drive watchdog. Confirm the shield wiring profile before upload.
 The guide also records the available MinIMU-9 v2 as a future expansion.
 
+## Potential hardware changes
+
+See the [hardware planning notes](hardware/potential_hardware_changes.md) for
+candidate motors, encoder feedback, custom motor mounts and a proposed
+motherboard with six VNH5019 driver channels. These changes are under evaluation;
+the current firmware still controls two motor banks.
+
 ## Map editing
 - Edit disarms the robot and prevents arming while the editor is open.
 - Drag a pill to reposition it. Drag a cone separately (Shift+drag prioritizes cones); dragging a cone unlinks it.
